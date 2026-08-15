@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fieldglass — Weather Log</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="sky" id="sky"></div>
+
+  <main class="log">
+
+    <header class="log__header">
+      <div class="log__brand">
+        <span class="log__brand-mark">✦</span>
+        <span class="log__brand-name">Fieldglass</span>
+      </div>
+      <span class="log__tag">a small weather log</span>
+    </header>
+
+    <form class="search" id="searchForm" autocomplete="off">
+      <input
+        type="text"
+        id="cityInput"
+        class="search__input"
+        placeholder="Enter a city — e.g. Pune, Tokyo, Lisbon"
+        aria-label="City name"
+      >
+      <button type="submit" class="search__btn">Look up</button>
+    </form>
+
+    <p class="search__hint" id="hint">Type a city and press Enter, or tap Look up.</p>
+
+    <!-- Loading state -->
+    <div class="state state--loading" id="loadingState" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Reading the instruments…</p>
+    </div>
+
+    <!-- Error state -->
+    <div class="state state--error" id="errorState" hidden>
+      <p class="state__code">NOT FOUND</p>
+      <p id="errorMessage">That city isn't in the log. Check the spelling and try again.</p>
+    </div>
+
+    <!-- Main reading card -->
+    <section class="reading" id="reading" hidden>
+
+      <div class="reading__top">
+        <div class="reading__place">
+          <h1 id="cityName">—</h1>
+          <p id="dateTime">—</p>
+        </div>
+        <img id="weatherIcon" class="reading__icon" src="" alt="" width="88" height="88">
+      </div>
+
+      <div class="reading__temp">
+        <span id="temp">—</span><span class="reading__unit">°C</span>
+      </div>
+      <p class="reading__condition" id="condition">—</p>
+
+      <div class="reading__grid">
+        <div class="dial">
+          <span class="dial__label">Feels like</span>
+          <span class="dial__value" id="feelsLike">—</span>
+        </div>
+        <div class="dial">
+          <span class="dial__label">Humidity</span>
+          <span class="dial__value" id="humidity">—</span>
+        </div>
+        <div class="dial">
+          <span class="dial__label">Wind</span>
+          <span class="dial__value" id="wind">—</span>
+        </div>
+        <div class="dial">
+          <span class="dial__label">Pressure</span>
+          <span class="dial__value" id="pressure">—</span>
+        </div>
+      </div>
+
+      <svg class="horizon" id="horizon" viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,60 C80,20 160,80 260,45 C360,10 440,70 520,35 C560,18 580,30 600,25 L600,90 L0,90 Z"></path>
+      </svg>
+
+      <div class="forecast" id="forecast"></div>
+
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    Data from <a href="https://openweathermap.org/" target="_blank" rel="noopener">OpenWeatherMap</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
